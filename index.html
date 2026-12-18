@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЛолоКвиз — 400 вопросов</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bgfx"></canvas>
+<div class="vignette"></div>
+<div id="flash"></div>
+
+<section class="stage on" id="st-gate">
+ <div class="card center" style="max-width:520px;margin:6vh auto 0">
+  <span class="stamp"><h1 class="title" style="font-size:1.9rem">ЛОЛОКВИЗ</h1></span>
+  <span class="rune">⚡</span>
+  <p class="sub">Произнеси пароль, чтобы печать пала</p>
+  <input class="inp" id="gateInp" type="password" placeholder="Пароль" autocomplete="off">
+  <button class="btn" id="gateBtn">Открыть печать</button>
+  <div class="err" id="gateErr"></div>
+ </div>
+</section>
+
+<section class="stage" id="st-math">
+ <div class="card center" style="max-width:560px;margin:4vh auto 0">
+  <h1 class="title" style="font-size:1.6rem">Барьер математики</h1>
+  <div class="mathq" id="mathQ"></div>
+  <input class="inp" id="mathInp" type="number" placeholder="Ответ" style="text-align:center">
+  <button class="btn" id="mathBtn">Ответить</button>
+  <div class="err" id="mathErr"></div>
+ </div>
+</section>
+
+<section class="stage" id="st-menu">
+ <h1 class="title">Выбирай свой путь</h1>
+ <p class="sub">40 вопросов в каждой категории. Таймер 25 секунд. За серию из 3 верных — бонус 🔥</p>
+ <div id="seasons"></div>
+ <div class="row" style="justify-content:center;margin-top:26px">
+  <button class="btn ghost" id="creatorBtn">✏️ Свой тест</button>
+  <button class="btn ghost" id="friendBtn">🎁 Тест друга</button>
+ </div>
+</section>
+
+<section class="stage" id="st-quiz">
+ <div class="card">
+  <div class="qtop"><span id="qNum"></span><span class="streak" id="qStreak"></span><span id="qScore">Очки: 0</span></div>
+  <div class="timerbar"><i id="tbar"></i></div>
+  <div class="qtext" id="qText"></div>
+  <div class="opts" id="qOpts"></div>
+ </div>
+</section>
+
+<section class="stage" id="st-result">
+ <div class="card center" style="max-width:520px;margin:8vh auto 0">
+  <h1 class="title" id="resTitle" style="font-size:1.7rem"></h1>
+  <div class="big" id="resScore"></div>
+  <p class="sub" id="resBest"></p>
+  <div class="row">
+   <button class="btn" id="againBtn">Ещё раз</button>
+   <button class="btn ghost" id="menuBtn">В меню</button>
+  </div>
+ </div>
+</section>
+
+<section class="stage" id="st-creator">
+ <div class="card">
+  <h1 class="title" style="font-size:1.6rem">Свой тест</h1>
+  <p class="sub">Сделай тест — получишь код и ссылку. Друг вставит ссылку в браузер, и тест откроется сам: без пароля и меню, только его тест.</p>
+  <input class="inp" id="cName" placeholder="Название теста (например: Тест от Кости)">
+  <div id="cRows" style="margin-top:14px"></div>
+  <div class="row" style="margin:12px 0">
+   <button class="btn small" id="addQBtn">+ Добавить вопрос</button>
+   <button class="btn" id="genBtn">Создать код</button>
+  </div>
+  <div id="cOut" style="display:none">
+   <p class="mini">Код теста — можно скопировать и переслать другу:</p>
+   <div class="codebox" id="cCode"></div>
+   <div class="row" style="margin:10px 0">
+    <button class="btn small" id="copyCodeBtn">📋 Скопировать код</button>
+   </div>
+   <p class="mini">Или ссылка — друг вставляет её в браузер, и сайт сразу открывается на этом тесте:</p>
+   <input class="inp" id="cLink" readonly>
+   <div class="row" style="margin-top:10px">
+    <button class="btn small" id="copyLinkBtn">🔗 Скопировать ссылку</button>
+    <button class="btn ghost small" id="cMenuBtn">В меню</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="stage" id="st-friend">
+ <div class="card center" style="max-width:560px;margin:4vh auto 0">
+  <h1 class="title" style="font-size:1.6rem">Тест друга</h1>
+  <p class="sub">Вставь код или ссылку, которую тебе прислали</p>
+  <textarea class="inp" id="fInp" rows="4" placeholder="LOLO.... или ссылка целиком"></textarea>
+  <button class="btn" id="friendGo">Пройти тест</button>
+  <div class="err" id="fErr"></div>
+  <button class="btn ghost small" id="fMenuBtn">В меню</button>
+ </div>
+</section>
+
+<section class="stage" id="st-fq">
+ <div class="card">
+  <div class="qtop"><span id="fNum"></span><span class="streak" id="fStreak"></span><span id="fScore">Очки: 0</span></div>
+  <div class="qtext" id="fText"></div>
+  <div class="opts" id="fOpts"></div>
+ </div>
+</section>
+
+<section class="stage" id="st-fres">
+ <div class="card center" style="max-width:520px;margin:8vh auto 0">
+  <h1 class="title" id="fTitle" style="font-size:1.7rem"></h1>
+  <div class="big" id="fScore"></div>
+  <div class="row">
+   <button class="btn" id="fAgainBtn">Ещё раз</button>
+   <button class="btn ghost" id="fMenuBtn2">В меню</button>
+  </div>
+ </div>
+</section>
+
+<script src="questions.js"></script>
+<script src="fx.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
